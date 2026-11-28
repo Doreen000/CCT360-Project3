@@ -2,20 +2,210 @@
     font-family: "Science Gothic", sans-serif;
     font-weight: 400;
     font-style: normal;
-    background-color: bisque;
-    color: black;
   }
 
-h1 {
-    text-align: center;
-    font-weight: bold;
+body { 
+    margin: 0; 
+    height: 100vh; 
+    overflow: hidden; 
+    background-color: white; 
+    color: black; 
+    user-select: none; 
   }
 
-.wc {
-    width: 260;
-    height: 300;
-  }
+p, h1, h2 { margin: 0; }
 
-h1 { margin: 0; font-size: 1.6rem;}
+/*title*/
+header { 
+  position: fixed; 
+  top: 10px; 
+  left: 0; 
+  right: 0; 
+  z-index: 2; 
+  text-align: center; 
+  pointer-events: none; 
+}
 
-p, h2 { margin: 0; }
+h1 { 
+  display: inline-block; 
+  font-size: 3rem; 
+  font-weight: bold; 
+}
+
+@media (max-width: 600px) { header { left: 14px; right: auto; text-align: left; } }
+
+/*main area*/
+#game { 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%; 
+  overflow: hidden;
+  background-color: white; 
+  transition: background-color 1s;
+  background-image: linear-gradient(rgba(0, 0, 0, .13) 1.5px, transparent 1.5px),
+                    linear-gradient(90deg, rgba(0, 0, 0, .13) 1.5px, transparent 1.5px);
+  background-size: 100% 36px, 220px 100%; 
+}
+
+#game img { 
+  position: absolute; 
+  image-rendering: pixelated; 
+}
+
+.item { 
+  transform: translate(-50%, -50%); 
+}        
+
+.bar { 
+  position: absolute; 
+  height: 5px; 
+  background: red; 
+  display: none; 
+}
+
+#player { 
+  bottom: -9px; 
+  left: calc(50% + 11px); 
+  height: 162px; 
+  transform: translateX(-50%); 
+}
+
+body.select #player, body.win #player { 
+  visibility: hidden; 
+}
+
+/*score box*/
+#hud { 
+  position: fixed; 
+  top: 10px; 
+  right: 14px; 
+  z-index: 2; 
+  min-width: 130px; 
+  padding: 4px 12px;
+  border: 3px solid; 
+  background-color: bisque; 
+}
+
+#progress { 
+  height: 10px; 
+  margin-top: 4px; 
+  border: 2px solid; 
+}
+
+#fill { 
+  height: 100%; 
+  width: 0; 
+  background-color: yellow; 
+}
+
+body.select #hud { 
+  visibility: hidden; 
+}
+
+/*full screen*/
+.scr { 
+  position: fixed; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  height: 100%; 
+  z-index: 1;
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: center;
+  gap: 14px; 
+  text-align: center; 
+  opacity: 0; 
+  pointer-events: none; 
+  transition: opacity .4s; 
+}
+
+.scr.on { 
+  opacity: 1; 
+  pointer-events: auto; 
+}
+
+#select { 
+  background-color: bisque; 
+}
+
+#card, #over, #win { 
+  background-color: rgba(0, 0, 0, .4); 
+}
+
+.row { 
+  display: flex; 
+  gap: 30px; 
+}
+
+.pick { 
+  font: inherit; 
+  font-size: 1.5rem; 
+  padding: 10px 14px; 
+  border: 3px dashed; 
+  background: none; 
+  cursor: pointer; 
+}
+
+.pick:hover { 
+  background-color: yellow; 
+}
+
+.pick img { 
+  display: block; 
+  height: 190px; 
+  image-rendering: pixelated; 
+}
+
+.box { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 10px; width: 420px; 
+  max-width: 80vw; 
+  padding: 18px 24px;
+  background-color: white; 
+  border: 4px solid; 
+  border-radius: 12px; 
+}
+
+.btn { 
+  font: inherit; 
+  font-size: 1.2rem; 
+  padding: 6px 20px; 
+  border: 3px solid; 
+  border-radius: 10px; 
+  background-color: yellow
+  ; cursor: pointer; 
+}
+
+.btn:hover { 
+  background-color: yellow; 
+}
+
+.stamp { 
+  font-size: clamp(2rem, 9vw, 4rem); 
+  color: red; border: 6px solid red; 
+  padding: 0 16px;
+  background-color: white; 
+  animation: stamp .5s; 
+}
+
+@keyframes stamp { 
+  from { transform: scale(3) rotate(-14deg); 
+    opacity: 0; 
+  } 
+}
+
+.congrats { 
+  font-size: clamp(2.5rem, 10vw, 5rem); 
+  color: white; 
+  text-shadow: 3px 3px 0 black; 
+}
+
+#wi { 
+  height: 260px; 
+  image-rendering: pixelated; 
+}

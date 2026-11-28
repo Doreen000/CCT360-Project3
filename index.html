@@ -10,33 +10,20 @@
         <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
     </head>
     <body>
+        <div id="game">
+            <img id="player" src="Amy.png" alt="Player">
+        </div>
         <header>
             <h1>Academic Fight</h1>
         </header>
-        <main>
-            <div id="game">
-                <img id="player" src="Amy.png" alt="Player">
-                <img id="weapon" alt="weapon">
-            </div>
+        <main>   
             <!--score box-->
             <div id="hud">
                 <div id="sem">Semester 1</div>
                 <div>Score: <b id="sc">0</b></div>
-                <div id="bar">
+                <div id="progress">
                     <div id="fill"></div>
                 </div>
-            </div>
-
-            <!--semester unlock-->
-            <div id="banner"></div>
-
-            <!--operating control-->
-            <div id="pad">
-                <div>
-                    <button id="bl" aria-label="Move left">left</button>
-                    <button id="br" aria-label="Move right">right</button>
-                </div>
-                <button id="bf" aria-label="Shoot">shoot</button>
             </div>
 
             <!--Scene 1 (select character)-->
