@@ -32,6 +32,11 @@ h1 {
   font-weight: bold; 
 }
 
+#infoTip {
+  font-size: 2rem;
+  color:brown
+}
+
 @media (max-width: 600px) { header { left: 14px; right: auto; text-align: left; } }
 
 /*main area*/
